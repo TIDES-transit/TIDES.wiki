@@ -50,7 +50,7 @@ Key:
 
 ## 4 - Communications / Stakeholder groups
 
-🟢 **John** will schedule some time with E to go over plan
+✅ **John** will schedule some time with E to go over plan
 
 
 
