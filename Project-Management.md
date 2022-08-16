@@ -14,15 +14,47 @@ Key:
 🟢 - actions  
 ✅ - complete actions  
 
-# 2022-08-xx
+# 2022-08-16
 
 ## 1 - General 
 
 ## 2 - Version 1.0 Development
 
+### Key Decisions
+* Confirm use of Apache2 license - All
+* Any objection to [Contributor Covenant](https://www.contributor-covenant.org/)as the code of conduct? - All
+		
+### Tasks
+* Add license to Repository definition 
+* Create LICENSE.md file 
+* Add license language to spec files 
+* create CODE_OF_CONDUCT.md file 
+* Create contributors.md file (do we want to have this?)
+* Move [draft CONTRIBUTING.md](https://docs.google.com/document/d/1aWWIwlWY_BJtTrztuNrdACG0GjdwS6LV9lOEzzLqEjw/edit) into repository, * replace current PR 
+* Finalize CONTRIBUTING.md
+**  Write How to Create Good Issues and Pull Requests
+**  Add link to LICENSE.md 
+**  Add link to CODE_OF_CONDUCT.md 
+**  Add internal links 
+* Edit README.md: Add reference/link to CONTRIBUTING.md 
+* Finalize registration form (add links to CODE_OF_CONDUCT and CONTRIBUTING) - John
+
 ## 3 - Governance / Processes
 
+### Tasks
+* Monitor email contributor registration requests, approve contributors - John
+* Add approved contributors to GitHub - Jameelah
+* Prepare bi-weekly summary of repository changes, issues, PRs - Jameelah?
+* Hold bi-weekly contributor meeting - John
+* Send bi-weekly project update to contributors - John 
+* Convene governance group - John
+
 ## 4 - Communications / Stakeholder groups
+
+* Review [draft emails to](https://docs.google.com/document/d/1ZydC6I6wH9EscKxG64r0myJqYXKVNyOaVtEZCTrL4cY/edit) potential contributors and stakeholders - All
+* Send email to potential contributors - John
+* Send email to all stakeholders - John
+
 
 # 2022-08-03
 
