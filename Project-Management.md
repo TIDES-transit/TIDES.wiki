@@ -30,12 +30,12 @@ Key:
 * Add license language to spec files 
 * create CODE_OF_CONDUCT.md file 
 * Create contributors.md file (do we want to have this?)
-* Move [draft CONTRIBUTING.md](https://docs.google.com/document/d/1aWWIwlWY_BJtTrztuNrdACG0GjdwS6LV9lOEzzLqEjw/edit) into repository, * replace current PR 
+* Move [draft CONTRIBUTING.md](https://docs.google.com/document/d/1aWWIwlWY_BJtTrztuNrdACG0GjdwS6LV9lOEzzLqEjw/edit) into repository, replace current PR 
 * Finalize CONTRIBUTING.md
-**  Write How to Create Good Issues and Pull Requests
-**  Add link to LICENSE.md 
-**  Add link to CODE_OF_CONDUCT.md 
-**  Add internal links 
+  *  Write How to Create Good Issues and Pull Requests
+  *  Add link to LICENSE.md 
+  *  Add link to CODE_OF_CONDUCT.md 
+  *  Add internal links 
 * Edit README.md: Add reference/link to CONTRIBUTING.md 
 * Finalize registration form (add links to CODE_OF_CONDUCT and CONTRIBUTING) - John
 
