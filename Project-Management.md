@@ -14,6 +14,16 @@ Key:
 🟢 - actions  
 ✅ - complete actions  
 
+# 2022-08-30
+
+## 1 - General 
+
+## 2 - Version 1.0 Development
+
+## 3 - Governance / Processes
+
+## 4 - Communications / Stakeholder groups
+
 # 2022-08-16
 
 ## 1 - General 
