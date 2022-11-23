@@ -1,1 +1,458 @@
-[minutes]
+# 2022/11/16
+
+
+## Agenda
+
+I’d like to focus most of our time on how we can start trying to convert the data we already have into the TIDES structure, even though the spec isn’t complete yet.   I am hopeful that working with data from more agencies will help to identify new issues and help guide the decisions on some of the existing issues.
+ 
+* Review proposed structure for sample data on GitHub
+* Discuss options for starting to work with your agency data
+* Tour of discussion board (stay tuned…)
+* Brief review of new Issues with spec
+  * #80 Eliminate unnecessary inconsistencies with GTFS - Elizabeth
+  * #82 Some fields in the TIDES spec clash with Protected Keywords in SQL Databases -  Erik
+  * #85 support extended route types, NTD modes  - Joey
+  * #88 Relax constraints as much as possible   - Joey
+  * #89 Drop operators table - Gabriel
+  * #90 Add pattern and pattern_stop tables  - Gabriel
+  * #91 Expand documentation’s architecture section  - Gabriel
+
+## Notes
+
+* John provided a high-level overview of the plans to add a structure for sample data sets to the GitHub repository
+* Joey summarized the structure of the sample data sets
+  * More information is in Issue #40 and PR #75
+  * Documentation about the sample data structure is already available on the Documentation site
+  * Each agency would have it’s own folder; agency can have multiple samples
+  * Each sample has three folders: raw, TIDES, scripts
+  * Each sample has a datasample.json file to define the contents of the sample (source of data, processing applied, etc.)
+  * There are different ways to reflect the iterative nature of TIDSES, perhaps with multiple copies of the same file in the TIDES directory to reflect successive steps in improving the data
+* John encouraged transit agencies to try to convert their data sets into TIDES format, and to push samples of data and scripts to the repository if they can
+* There are some resources available to help contributors work through the details of converting their data into TIDES format (Jameelah has some time set aside for this and others are willing to provide assistance and advice)
+* John briefly mentioned that we will be using the Discussion feature of GitHub in particular to discuss questions, challenges, and needs for assistance with converting data into TIDES
+* We discussed the following issues in more detail
+
+* There was significant discussion about the datpackage.json file and exactly what this should look like.
+  * One option is a standard approach, using mostly the existing elements. This would be faster and simpler to setup 
+  * Another option is a customized structure, with a define profile, that would allow the datapackage.json to be validated..  This would potentially allow for more clarity.
+  * Agreed we would work to setup a profile for datapackage.json (Issue #93)
+
+* Discussed some of the issues from the agends:
+
+* #80 Eliminate unnecessary inconsistencies with GTFS - Elizabeth 
+  * This is partly an issue with GTFS (especially the issue with the definition of “heading”)
+  * Contributors encourage to comment on the GTFS issue
+ 
+* #85 support extended route types, NTD modes  - Joey
+  * Discussed the balance between data producers being able to represent the details of their service (unique classifications, etc.) and the value of having common shared definitions
+  * It is preferred to have guidance on how to use the spec to be built into specs, not rely on separate requirements and documentation
+  * Several commented on the benefits of having both the GTFS and NTD types
+  * And several commented on the importance of having separate fields that the agency can define
+  * In the end it seems that a “both and” approach is appropriate here. Have several different fields that can be use to define route types, including a string field that is more flexible 
+ 
+* #89 Drop operators table - Gabriel
+  * Discussed what other external information we would want to associate with operators.  There was no general agreement on universally needed fields
+  * This discussion continues on the GitHub issue…
+
+
+* #90 Add pattern and pattern_stop tables  - Gabriel
+  * Discussed if this information could be inferred from stop_times in GTFS
+  * Discussed whether this something that might reasonable be added to GTFS (probably) not) or Transit Operational Data Standard (TODS) (more likely)
+  * Most agreed that patterns are useful, but that requiring them might make things more difficult.  General agreement that should be included somehow, but should be optional
+ 
+
+# 2022/11/02
+
+ 
+Agenda
+  
+Picking up on from conversation last week, there are two main topics I would like discuss when we meet:
+ 
+ 
+Topic #1 - Does the TIDES specification  reflect only a complete, internally consistent and referenced data structure or does it define one or more incomplete/partial data structures.
+ 
+To be clear, we all agreed that there is a need to have data that is incomplete and that agencies will use the TIDES spec to represent this data.  The question is whether we are more or less formal in how we define and represent those less than complete data sets. 
+ 
+Related Issues: [#70](https://github.com/TIDES-transit/TIDES/issues/70), [#71](https://github.com/TIDES-transit/TIDES/issues/71)
+ 
+Discussion
+•	We know that many users of TIDES have incomplete data sets and they will want to store that data in the TIDESstructure.  
+o	This may include agencies that have multiple streams of the same type of data from different systems
+•	There will be tools that take in this incomplete data and transform it into more complete data.  We want to define both the required minimum data for input to these tools and the data that will be output from them.
+•	Agencies will require data from vendors in TIDES structure but it is likely vendors will not be able to provide completely formed TIDES data, so we want to make sure agencies can be clear on their requirements.
+•	If the TIDES spec only documents a complete data set, how do we define and reference incomplete datasets (for example for tool requirements or RFPs)
+o	Do we build this into the data specification somehow?  Do we rely on separate documents, best practices, etc.?  
+o	Where do we put that information so that it is meets various user need/use cases?
+•	If the TIDES spec allows for both complete and incomplete data, do we define the different options explicitly or do we just make more fields optional so that incomplete data still conforms to the spec
+o	Since there are many possible ways data could be incomplete, how would we keep this option at a manageable scale?
+ 
+Implications to consider
+•	Usefulness of the spec for transit agencies
+•	Ability of tool creators to do their work effectively
+•	Ability of agencies to write effective RFP/contract language requiring data in "TIDES format"
+•	Complexity of defining and managing the specification moving forward
+ 
+Topic #2 - What is the nature and relationship of trip_id_scheduled and trip_id_performed and the relationship between the event tables and the trips_performed table.
+ 
+Related issues [#51](https://github.com/TIDES-transit/TIDES/issues/51), [#70](https://github.com/TIDES-transit/TIDES/issues/70), [#71](https://github.com/TIDES-transit/TIDES/issues/71)
+ 
+I think we are close to consensus on this:
+•	Trip_id_scheduled is the GTFS (or other? external reference) to the scheduled trip. It is/will be optional on both the event tables and the trips_performed table.  This identifier is not unique to a specific date.
+•	Trip_id_performed is a unique identifier for each trip that is operated.  The same scheduled trips operating on two dates have different values.
+•	Trip_id_performed may be generated by an operational system or it may need to be generated by a tranform process on raw data.
+•	In a completely formed data set, the event tables and trips_performed table are linked by the trip_id_performed field.  
+•	From an incomplete data set, there are several different paths by which event and trip_performed tables could be managed.  Trips_performed might be inferred from the events and/or it might be inferred from the GTFS schedule.   Or possibly trips_performed could be generated directly from an operational system.
+ 
+Implications to consider
+•	Unscheduled trips and deadhead trips are important to consider and address
+•	Other service disruptions such as multiple vehicles operating the same scheduled trip, canceled trips, etc. 
+ 
+Other topics
+ 
+If we time, we can also discuss the following issues from GitHub:
+ 
+Issue [#73](https://github.com/TIDES-transit/TIDES/issues/73) -add optional count field to passenger_events table
+•	I think we have achieved consensus to add the field.
+ 
+Issue [#35](https://github.com/TIDES-transit/TIDES/issues/35) - Wide vs long format for stop_visits (transaction_revenue_x, transaction_count_x)
+•	Did we reach consensus in the discussion that the two format are each appropriate in their own context, or should we discuss more?
+ 
+ 
+Notes
+ 
+•	Topic #1 - Does the TIDES specification reflect only a complete, internally consistent and referenced data structure or does it define one or more incomplete/partial data structures. 
+
+Discussion
+
+•	One goal of TIDES is to handle imperfect data.  Data quality is one of the biggest issues with ITS data.
+•	We need to think about the “process” of working with TIDES.  Cleaning of data and transferring it into a standard structure is one step of this process.  Does it occur inside or outside TIDES.
+•	Do we want to define different “phases” of data explicitly in the spec or do we cover this in Best Practices and/or leave it up to the tools to define what data they need in order to work correctly (and what data they produce as output)
+•	One option is to have few required fields and many optional fields.  This is the approach of GTFS.  
+•	The downside of this is that the minimum data required can’t do much. You ultimately need the “optional” data to do anything useful
+•	This again points to the Best Practices to define the bare minimum data that is needed to do something useful.  In other words, define the data that is required for any given feature.  (This is similar to what Report 235 does in defining the fields that are required to calculate the different KPIs)
+•	On the other hand, Analysis of operational data is complex and varied and open ended.  Trying to define ahead of time what fields are needed for any given analysis is tough to do.  Better to leave it to the Tools to define what data they need.
+•	What if we have a strict definition, but know that not everyone will follow it?  Downside of this is that it make it harder to validate data.
+•	Could we define a way to define not only the data but also the error that are present in the data.
+•	Could we create a metadata table that accompanies the data files.  Could be created by the data provider and/or could be created by data validators.  Would be ready by tools to know what the data is. On the other hand, the tools could do this task on their own…
+•	Defining a spec/status for raw data would help with the development and operation of cleaning tools.
+•	Need to be able to provide a flexible spec that has a standardized data structure but does not require data to be complete and consistent.
+   
+ 
+Topic #2 - What is the nature and relationship of trip_id_scheduled and trip_id_performed and the relationship between the event tables and the trips_performed table.
+ 
+Discussion 
+ 
+•	Some agencies have uniquely serial trip ids through time
+•	This is not currently required by the TIDES spec
+•	There was discussion of whether trip identifiers should be
+•	Surrogate key vs. Natural key
+•	Primary key vs Composite key (including date) 
+ 
+ 
+2022/10/26
+
+Agenda
+ 
+There are a few fundamental questions that have come up in work on a number of issues over the past few weeks.  
+ 
+•	Issue [#71](https://github.com/TIDES-transit/TIDES/issues/71) asks an important question about how we intend to use the TIDES data specification.  In theory, vehicle location and passenger events in the events data files are presumed to be associated with a specific trip (trip_id_performed).  But sometimes the data that is available does not have trip information or that information is incorrect.  So this issue also begs the question of whether data is in "TIDES format" only when it is complete and consistent, or if TIDES is also used to represent raw data that is still on its way to becoming a better version of itself.   And if we do want to use TIDES to represent "incomplete" data, how do we communicate that?
+ 
+•	Issue [#51](https://github.com/TIDES-transit/TIDES/issues/51) (and Issue [#70](https://github.com/TIDES-transit/TIDES/issues/70)) address some details about the use of trip ids in the event data files and the trips_performed file. But they also introduce a deeper questions about the relationship between trips_performed and the other files.  Is trips_performed intended to truly be a summary files, only pulling information that is available in other files?  Or is trips_performed also a source data file that contains new information that is needed to manage and move data?
+ 
+•	A related issue I would like to discuss is whether we are thinking of TIDES as more a data table specification, in that it defines a structure of tables and fields that will always be present (even if they are blank) or is TIDES more of a data interchange specification that identifies a range of tables and fields that may or may not be present?   This issue also has particular impact on how we think about the various tools that will be developed to support the use of TIDES and to leverage data in TIDES format.
+ 
+My request is that if you have been involved in the discussion of one of these issues, please come prepared to provide a brief summary of the issue from your perspective and the options you see for resolution. We will start with those comments and then open the floor for questions and discussion.
+ 
+In the end, I would like to try to come to consensus on the resolution of these issues.  For me consensus is defined as everyone being able to "live with" the outcome.  It doesn't mean everyone has to love it. We just all have to agree it is viable.
+ 
+If we are not able to come to consensus, then I will most likely either a) make a decision so we can keep moving forward, or b) put the issue on hold for a future discussion.
+ 
+For our next meeting, in just a week, I am hoping we will continue to work our way through any open issues that require discussion (see the [Discuss](https://github.com/TIDES-transit/TIDES/issues?q=is%3Aissue+is%3Aopen+label%3A%22%F0%9F%92%AC+discuss%22) flag in the issues list).   Two specific issues I want to address are the limitations and challenges with the frictionless schema as the basis for TIDES (Issue [#77](https://github.com/TIDES-transit/TIDES/issues/77)) and how we want to structure the sample data files (Issue [#76](https://github.com/TIDES-transit/TIDES/issues/76)).    If there are any other topics you want to add to that agenda, let me know. 
+
+Notes
+
+ 
+•	Issue [#71](https://github.com/TIDES-transit/TIDES/issues/71) asks an important question about how we intend to use the TIDES data specification.  In theory, vehicle location and passenger events in the events data files are presumed to be associated with a specific trip (trip_id_performed).  But sometimes the data that is available does not have trip information or that information is incorrect.  So this issue also begs the question of whether data is in "TIDES format" only when it is complete and consistent, or if TIDES is also used to represent raw data that is still on its way to becoming a better version of itself.   And if we do want to use TIDES to represent "incomplete" data, how do we communicate that?
+ 
+Discussion
+•	Some agencies just have bread crumb record from GPS/AVL.  They then use tools to match the records to the scheduled and/or operated trips. 
+•	Sometimes there are multiple AVL/GPS systems working in tandem both providing data
+•	If TIDES is for upstream vendor data, then we need to define TIDES as working with incomplete data
+•	Deadhead trips aren’t in schedules, but we still get data from them and want to manage and match that data
+•	We need to the spec to be able to handle these and other cases of incomplete data
+•	On the one hand, defining the complete TIDES spec provides values and makes guarantees about a system/tool can find in that data.  It is okay to have incomplete data, but can’t call that “TIDES”.  Compliance with the spec means the data is all there.
+•	On the other hand, calling partial data TIDES makes it clearer what other data is “still to come”
+•	Do we define different levels of completeness?  We could add this to the metadata for a file Or is this too complex?  Too many different possibilities; it wouldn’t be practical to try to define and maintain them all.
+•	What affect will this have on governance and our ability to easily manage the spec
+•	Where to draw the line in defining TIDES is important in terms of how others work with it.
+
+  
+•	Issue [#51](https://github.com/TIDES-transit/TIDES/issues/51) (and Issue [#70](https://github.com/TIDES-transit/TIDES/issues/70)) address some details about the use of trip ids in the event data files and the trips_performed file. But they also introduce a deeper questions about the relationship between trips_performed and the other files.  Is trips_performed intended to truly be a summary files, only pulling information that is available in other files?  Or is trips_performed also a source data file that contains new information that is needed to manage and move data?
+
+Discussion
+•	In part this is a semantics issue regarding the terms “event” files and “summary” files. 
+•	Some summary files represent events and sometimes summary files will be generated directly from operational systems.
+•	Some summary files are not really “summary” in that they may contain unique data (e.g., if trips_performed is generated from other sources
+•	In the end, group agreed that there are different ways for data to flow through TIDES, so we don’t want to be too  strict in our definition of “summary” to allow for that.
+
+
+2022/09/28 - Kickoff Meeting
+
+Agenda
+•	Brief “tour” of the TIDES-transit GitHub site and best practices for contributing
+•	Review the current status of the specification, open issues, and opportunities to contribute
+•	Current governance approach and plans to evolve governance over time
+•	Plans for regular contributor meetings and communications
+
+
+Notes
+•	John provided a brief update on the progress of the TIDES project and introduced members of the Project Management Team
+•	John explained the role of Cal-ITP and their contractors to provide assistance in setting up and managing the the GitHub repository.
+•	Jameelah introduced the repository and file structure. She is a primary point of contact for any issues using the site and can be reached at [jameelah.y@jarv.us](mailto:jameelah.y@jarv.us)
+•	Joey reviewed the spec files and described the Frictionless schema that we are using to define the files and fields.
+•	Frictionless Schema Overview:  https://specs.frictionlessdata.io/table-schema/#language
+•	John briefly reviewed plans for future discussion of future governance for the project
+
+
+Questions from the chat:
+
+
+•	Michael Paine: Is there a minimum time windowing for the historical data? 1 second, 1 hour, 1 day?
+ 
+•	Nisar Ahmed: How is this spec different from the ODS that Cal-ITP has been working on?
+•	Eichler, Michael: where is this effort compared to GTFS-ride? is there any thought of finding some common ground or merging the efforts?
+•	https://docs.calitp.org/operational-data-standard/spec/
+•	https://github.com/ODOT-PTS/GTFS-ride/blob/master/spec/en/reference.md
+•	There was a brief conversation about ODS, GTFS-ride, and TIDES
+
+ 
+•	Brendon Hemily: Were you planning to have an in-person meeting at TRB?
+•	John: Yes.  We are planning to have an in-person meeting.  Details tbd.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
