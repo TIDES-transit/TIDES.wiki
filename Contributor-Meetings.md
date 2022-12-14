@@ -16,7 +16,7 @@
   - Do we want to meet on 12/28?
   - Do bi-weekly meetings work?  Other suggestions.
 
-# 2022/11/16
+# 2022-11-16
 
 
 ## Agenda
@@ -78,7 +78,7 @@ I’d like to focus most of our time on how we can start trying to convert the d
   * Most agreed that patterns are useful, but that requiring them might make things more difficult.  General agreement that should be included somehow, but should be optional
  
 
-# 2022/11/02
+# 2022-11-02
 
 ## Agenda
   
@@ -163,7 +163,7 @@ Discussion
 * Primary key vs Composite key (including date) 
  
  
-# 2022/10/26
+# 2022-10-26
 
 ## Agenda
  
@@ -210,7 +210,7 @@ Discussion
 * In the end, group agreed that there are different ways for data to flow through TIDES, so we don’t want to be too  strict in our definition of “summary” to allow for that.
 
 
-# 2022/09/28 - Kickoff Meeting
+# 2022-09-28 - Kickoff Meeting
 
 ## Agenda
 * Brief “tour” of the TIDES-transit GitHub site and best practices for contributing
