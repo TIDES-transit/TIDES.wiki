@@ -1,3 +1,21 @@
+# 2022-12-14
+
+## Agenda
+
+- Discuss open issues
+  - Any remaining discussion needed to finalize the sample data structure
+  - Final resolution of [Issue #90](https://github.com/TIDES-transit/TIDES/issues/90) Add pattern and pattern_stop tables
+  - Final resolution of [Issue #89](https://github.com/TIDES-transit/TIDES/issues/89) Drop operators table
+  - Final resolution of [Issue #85](https://github.com/TIDES-transit/TIDES/issues/85) Support extended route types, NTD modes
+  - Further discussion of [Issue #73](https://github.com/TIDES-transit/TIDES/issues/73) Add optional count field to passenger_events table (I can’t recall if we resolved this)
+  - Other open issues for discussion?
+- Discuss plans for presentation and meetings at TRB
+  - Any thoughts on what and how to share about the status of the work
+  - Opportunities to recruit more participation in the spec development and data samples
+- Plans for future contributor meetings into 2023
+  - Do we want to meet on 12/28?
+  - Do bi-weekly meetings work?  Other suggestions.
+
 # 2022/11/16
 
 
