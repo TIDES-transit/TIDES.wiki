@@ -16,6 +16,47 @@
   - Do we want to meet on 12/28?
   - Do bi-weekly meetings work?  Other suggestions.
 
+## Notes
+
+- Any remaining discussion needed to finalize the sample data structure
+  - Agreed to split the PR into pieces so we can proceed with the elements that are agreed on a ready to go
+  - Elizabeth and Joey will work this week to get as much resolved as possible and leave any remaining issues open
+
+- Final resolution of Issue #90 Add pattern and pattern_stop tables
+  - Many find that pattern stops are an important part of transit information and useful for analysis and reporting
+  - If the spec doesn't include details on patterns, and if there is no other place for this, then tool providers will need to provide this on their own
+  - In the short run, it will be easier to develop tools from TIDES data if there is detail about patterns and pattern stops with the data
+  - On the other hand, pattern information is really part of the schedule and should be referenced there.  Adding it to spec sets in stone something that really shouldn't be there, and presumably will need to be supported
+
+- Final resolution of Issue #89 Drop operators table
+  - Similar to pattern information, the operator information should be coming from somewhere else, e.g., the schedule
+  - This should be optional, but it could be useful information to have easy access to when working with TIDES data
+
+- Final resolution of Issue #85 Support extended route types, NTD modes 
+  - Do we really need the GTFS types if the trip is linked to the GTFS shedule data.  Maybe not, but still useful to have repeated here.
+  - Do we need both GTFS fields (regular and extended) if one is an extension of the other
+  - Agreement to keeo NTD mode and custom agency string fields
+
+- Further discussion of Issue #73 Add optional count field to passenger_events table
+  - agreement to add count to field for flexibility.
+  - work with sytems that have separate record for each event and for those that agregate events that occur at about the same time
+  - one downside of this more flexibile approach is that when there are different ways to do something, it is harder to understand the spec and there is more variation in implementations
+  - still need to discuss concept of "device" events vs. "passenger" events.  Jay and Gabriel to write this issue up
+
+- Other open issues for discussion?
+ 
+  - Elizabeth brought up requirements for an upcoming RFP.
+      - have approved, versioned spec
+      - Have explicit requirements in the spec for fields that are wanted
+
+    - Options
+      - Prevously discussed that this could part of the documentation/specs of the tools that use that data, not of the data spec.  Downside is that requirements for various functions/features are not managed in one place.
+      - Point to best practices for the fields required.  Downsides: harder to indicate that this is "official" part of the spec; and not possible to validate data
+      - Form TIDES for each specific requirement.  Downsides: Harder to manage the overall spec a single community
+      - Tag fields when they are needed for a certain requirement, i.e., feature tags.  -- This was the preferred approach of the group.  Elizabeth will document in an issue.
+
+- Discussed future Contributor meetings. Agreed to cancel 12/28/22 meeting.  1/11/23 meeting will be at TRB.  Will schedule bi-weekly meetings starting 1/25/23
+
 # 2022-11-16
 
 
