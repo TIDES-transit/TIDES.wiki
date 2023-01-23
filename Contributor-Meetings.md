@@ -1,3 +1,24 @@
+# 2023-01-11
+
+## Notes
+
+- What is the difference between GTFS-ride and TIDES?
+    - There is some overlap in the content and purpose, but there are important differences
+    - GTFS-ride is extension of GTFS, TIDES can use GTFS or other sources for schedule data
+    - GTFS-ride is more complete expression of ridership data and is intended to reflect complete ridership for reporting, especially at the system and route levels. TIDES has stop and trip ridership, but is not designed inherently to include route, system, day/month/year, summarization.
+- What is the killer app for TIDES?
+- Need to include vendors in the conversation
+    - Need to create language to ask vendors for data (and to include in RFPs)
+    - We should have a workshop for vendors
+    - Concern that vendors will require expensive work orders from each customer in order to provide data in TIDES format
+- We should write a research statement for implementation support
+    - TRB, FHWA, FTA, AASHTO, Transit IDEA, etc.
+- Need to make sure we are planning for self-sustaining community for the TIDES specification
+    - Plan for maintainers conference
+- What do we plan for executive level communication?
+    - They need something that more clearly demonstrates the value of TIDES
+        - For example: a dashboard-in-a-box tool based on TIDES
+
 # 2022-12-14
 
 ## Agenda
