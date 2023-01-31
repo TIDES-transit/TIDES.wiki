@@ -1,3 +1,63 @@
+
+# 2023-01-25
+
+## Agenda
+
+- Review outstanding PRs and Issues
+    - Any final discussion of PR #95 add optional count field from approvers
+    - Any final discussion of PR #96 add pattern_id from approvers
+    - Any final discussion of PR#97 support more route types and modes from approvers
+    - Any final discussion of PR#100 sample data from approvers
+    - Any final discussion of PR #72 make trip_id_performed optional and Issue #88 Relax constraints as much as possible (I’d like to finish this off)
+    - Discuss Issue #99 Accommodate other types of instantaneous events (Jay could you kick this discussion off)
+
+- Discuss details of proposed Vendor meeting
+    - At the TIDES Update meeting at TRB it was recommended that we hold a meeting for system vendor to introduce them to the TIDES project and spec. I’d like to discuss this and get any feedback from the Contributor group before we schedule this.
+
+- Continue discussion of procurement requirements based on TIDES spec
+    - See Issue #94 and Issue #98
+
+## Notes
+
+- PR #95 add optional count field from approvers
+
+    - Some discussion of how we would use a 0 value.  Maybe for an known operator movement. Group agreed to keep this as a valid value.  
+    - Okay to approve.
+
+- PR #96 add pattern_id from approvers
+    - Okay to approve
+
+- PR#97 support more route types and modes from approvers
+    - Okay to approve
+
+- PR#100 sample data from approvers
+    - Okay to approve
+
+- PR #72 make trip_id_performed optional and Issue #88 Relax constraints as much as possible (I’d like to finish this off)
+    - Okay to approve PR #72
+
+- Issue #99 Accommodate other types of instantaneous events (Jay could you kick this discussion off)
+
+    - There was general discussion of the types of events that we might want to capture: passenger events that don't involve fare payment or don't occur at a stop, e.g., cord pull, vehicle events recorded by stationary equipment such as train tracking systems or track circuits.
+
+    - We could create new record types and split location information into a separate record type.  This is more normalized, but adds a lot of complexity.
+
+    - One goal is to make it easier for vendors to store information. The closer the data structure is to how the vendors manage information natively, the easier it will be for them to provide data correctly.   But we also don't want to overload fields which is how some vendors store different types of data in common sets of fields.  This would suggest more specialized tables depending on the type of information being transferred.
+
+    - At the same time, the more different types of records there, the harder it may be to predetermine the correct tables and fields to have.  
+
+    - Our next step should be to define all the different types of data that folks think we would want to capture and identify the fields that would be associated with each type of data. That will allow us to see which types of data are similar enough to go into a single table vs. which should be split out into separate tables.
+
+- Discuss details of proposed Vendor meeting
+
+    - Agreed that we should have this meeting. John will continue with planning.
+
+- Continue discussion of procurement requirements based on TIDES spec (See Issue #94 and Issue #98)
+
+- Question came up of whether TIDES will work with European data structures
+
+    - There is no reason it shouldn't. It will be up to European system vendors and transit agencies to review the specification and determine whether it can be used to store the data they have.
+
 # 2023-01-11
 
 ## Notes
