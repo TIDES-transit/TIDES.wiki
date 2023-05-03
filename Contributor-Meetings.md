@@ -1,3 +1,20 @@
+# 2023-05-05
+
+## Agenda
+
+- Any outstanding issues or pull requests that you would like to bring up.  Are there new items that need discussion or old items that need unsticking.
+
+- Go back to the conversation we started to have about different trip “scenarios” and how they are represented in TIDES.  I think much of this has been implicit and I think we need to make it explicit for our conversations and eventually for documentation.   I have started a document [here](https://docs.google.com/spreadsheets/d/1I038V5FUR_NiAnoVxpfZjWixmig67fhygFEf98gO8RE/edit?usp=sharing)
+
+- Brief mention of an upcoming [TRB Webinar on Improving Access, Quality, and Management of Public Transit ITS Data](https://www.nationalacademies.org/event/06-01-2023/trb-webinar-improving-access-quality-and-management-of-public-transit-its-data). The webinar will cover content from TCRP Report 235 as well as TCRP Synthesis 153  (The Transit Analyst Toolbox: Analysis and Approaches for Reporting, Communicating, and Examining Transit Data)
+
+# 2023-04-19
+
+# 2023-04-05
+
+# 2023-03-22
+
+# 2023-02-22
 
 # 2023-01-25
 
