@@ -1,3 +1,15 @@
+# 2023-05-17
+## Agenda
+- Issue 137 and new Frictionless document
+- Issue 91 and new Best practices document
+- Issue 138 and relationship between reference schedule and trips_performed 
+- Issue 139 and relationship between reference schedule and stops_visited
+
+
+
+
+
+
 # 2023-05-05
 
 ## Agenda
