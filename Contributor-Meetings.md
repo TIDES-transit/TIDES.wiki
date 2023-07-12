@@ -1,14 +1,41 @@
+# 2023-07-12
+## Agenda
+- Review status of spec PRs (almost) ready to go. Can we get them moving….
+  - Add trip_id_scheduled to event tables [PR#142](https://github.com/TIDES-transit/TIDES/pull/142)
+  - Add trip_stop_sequence to event tables and stop_visits [PR# 112](https://github.com/TIDES-transit/TIDES/pull/112)
+  - Add fare_action enums [PR#122](https://github.com/TIDES-transit/TIDES/pull/122)
+ 
+- Discuss recent spec edits and issues
+  - Review proposed values for trips_performed.schedule_relationship ([issue #138](https://github.com/TIDES-transit/TIDES/issues/138))
+  - Review proposed new field trips_performed.service_type ([issue #138](https://github.com/TIDES-transit/TIDES/issues/138))
+  - Review proposed values for stops_visit.schedule_relationship ([issue #139](https://github.com/TIDES-transit/TIDES/issues/139))
+  - Discuss use of ODS along with GTFS ([issue #151](https://github.com/TIDES-transit/TIDES/issues/151))
+ 
+- Check on status of documentation work
+  - Add documentation of documentation process ([PR #152)](https://github.com/TIDES-transit/TIDES/pull/152) - is this complete, the markdown isn't rendering for me, but maybe I am not doing it right…
+  - Outstanding: Continue edits to draft Best Practices section
+ 
+- Update on status of Continuous Integration fixes
+  - Table schema/JSON validation ([issue #136](https://github.com/TIDES-transit/TIDES/issues/136), [PR #149](https://github.com/TIDES-transit/TIDES/pull/149))
+  - datapackage.json ([issue #93](https://github.com/TIDES-transit/TIDES/issues/93))
+ 
+- Next steps on adding sample data structure and documentation
+  - Add samples structure and documentation [PR#100](https://github.com/TIDES-transit/TIDES/pull/100)
+  - Github workflow to validate samples, [PR #104](https://github.com/TIDES-transit/TIDES/pull/104)
+ 
+- New topics for discussion
+  - What is the specific meaning of `dwell` in `stops_visited`? ([Discussion #153](https://github.com/TIDES-transit/TIDES/discussions/153))
+  - Do we want to have a way to define a shape for a trip that has been added (in advance of this being defined in GTFS)
+  - Have we addressed all the specific needs for using TIDES with frequency based service?
+  - What is the meaning of the `amount` field on `fare_activities` when the `fare_action` is ACTIVATE?
+  - If a fare collection records location (lat/long), whould we add the location on `fare_transactions`, or do we create a separate `vehicle_locations` record for this information? (I feel like we discussed this…)
+
 # 2023-05-17
 ## Agenda
 - Issue 137 and new Frictionless document
 - Issue 91 and new Best practices document
 - Issue 138 and relationship between reference schedule and trips_performed 
 - Issue 139 and relationship between reference schedule and stops_visited
-
-
-
-
-
 
 # 2023-05-05
 
