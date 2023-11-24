@@ -1,5 +1,8 @@
 _This document collects concept and functional requirements for tools based on the TIDES format_
 
+Note: This document is currently being maintained as a Google Document [here](https://docs.google.com/document/d/1tVul3BjXHHxbN0FsCGL4ZqfJFlRwTSOs9YqZGdDS1JI/edit).
+
+<!---
 # Data Transfer Tools
 These are tools that transfer data into the TIDES format
 
@@ -29,3 +32,5 @@ These are tools that provide reporting and analysis based on TIDES data
 ### Description
 ### Functional Requirements
 ### Notes
+
+--->
